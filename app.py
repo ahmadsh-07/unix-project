@@ -22,6 +22,13 @@ def get_synonym():
     )
 
     result = cursor.fetchone()
+    if result is None:
+        cursor.execute(
+            'SELECT word FROM words WHERE synonym = ? COLLATE NOCASE ORDER BY word LIMIT 1',
+            (word,)
+        )
+        result = cursor.fetchone()
+
     conn.close()
 
     if result:
